@@ -43,9 +43,9 @@ const check = (name, label, selected = false) => `<label class="check"><input na
 
 const buildings = [['river','한강 센트럴 7층'],['forest','서울숲 업무동 3층'],['garden','가온빌딩 2층']];
 const questions = ['가장 좋아하는 음식은 무엇인가요?','첫 반려동물의 이름은 무엇인가요?','가장 좋아하는 계절은 무엇인가요?'];
-const checkTitle = '최근 1시간 가스 사용 여부';
+const checkTitle = '최근 가스 사용';
 const usageTitle = '가스·전기 사용량 내역';
-const serviceLinks = [['check',checkTitle],['off','원격 차단'],['on','원격 복귀'],['usage',usageTitle],['settings','설정']];
+const serviceLinks = [['check',checkTitle,'지난 1시간 동안 사용했는지 확인'],['off','원격 차단'],['on','원격 복귀'],['usage',usageTitle,'날짜와 시간별 사용량 조회'],['settings','설정']];
 const links = [['home','홈'],['help','이용 방법'],['profile','내 정보'],['property','건물 선택'],['settings','설정'],['login','로그인']];
 const announcements = [
   ['2026.11.25','서비스 점검 안내','12월 2일 오전 1시부터 3시까지 서비스 점검이 진행됩니다.'],
@@ -87,7 +87,7 @@ function feed(id, title, symbol, entries) {
 }
 const contact = () => '<section class="contact"><h2>문의 안내</h2><p>서비스 이용 방법과 알림 설정을 확인해 주세요.</p><a href="#help">이용 방법 보기</a></section>';
 function home() {
-  return `<h1 hidden>에너지 관리 홈</h1><div class="home-news">${feed('announcements','공지사항','bell',announcements)}${feed('results','결과 알림','user',state.results.map(({date,title,body}) => [date,title,body]))}</div><section class="services"><h2>${icon('services')}서비스 및 기능</h2><div class="tiles">${serviceLinks.map(([hash,label]) => `<a class="tile" href="#${hash}">${icon(hash)}<span>${label}</span></a>`).join('')}</div></section>${contact()}`;
+  return `<h1 hidden>에너지 관리 홈</h1><div class="home-news">${feed('announcements','공지사항','bell',announcements)}${feed('results','결과 알림','user',state.results.map(({date,title,body}) => [date,title,body]))}</div><section class="services"><h2>${icon('services')}서비스 및 기능</h2><div class="tiles">${serviceLinks.map(([hash,label,detail]) => `<a class="tile" href="#${hash}" aria-labelledby="tile-${hash}"${detail ? ` aria-describedby="tile-${hash}-detail"` : ''}>${icon(hash)}<span id="tile-${hash}">${label}</span>${detail ? `<span id="tile-${hash}-detail" class="tile-detail">${detail}</span>` : ''}</a>`).join('')}</div></section>${contact()}`;
 }
 function property() {
   return heading('건물 선택','home') + form('property',section('<p>관리할 건물을 선택해 주세요.</p>' + labeled('건물','building',propertySelect(state.building,'선택'))) + actions(submit('다음','secondary')));
@@ -98,14 +98,16 @@ function device(route) {
   if (state.gas[state.building] !== undefined) {
     status = `<p class="hint">예시 공급 상태 · ${state.gas[state.building] ? '공급 중' : '차단됨'}</p>`;
   }
-  const operation = route === 'check' ? name + ' 확인' : name;
-  return heading(name,route) + form(route,section(`<p>${operation}을 진행할 건물을 선택해 주세요.</p>` + labeled('건물','building',propertySelect(state.building,'선택')) + status) + actions(`<p>선택한 건물에서 ${operation}을 진행할까요?</p>${submit('예')}<p class="hint">예시 화면입니다. 실제 가스 공급에는 영향이 없습니다.</p>`));
+  const isCheck = route === 'check';
+  const instruction = isCheck ? '지난 1시간의 가스 사용 여부를 확인할 건물을 선택해 주세요.' : `${name}을 진행할 건물을 선택해 주세요.`;
+  const question = isCheck ? '선택한 건물이 지난 1시간 동안 가스를 사용했는지 확인할까요?' : `선택한 건물에서 ${name}을 진행할까요?`;
+  return heading(name,route) + form(route,section(`<p>${instruction}</p>` + labeled('건물','building',propertySelect(state.building,'선택')) + status) + actions(`<p>${question}</p>${submit('예')}<p class="hint">예시 화면입니다. 실제 가스 공급에는 영향이 없습니다.</p>`));
 }
 function energyChart() {
   const isGas = usage.energy === 'gas';
   const days = new Date(Number(usage.year),Number(usage.month),0).getDate();
   const count = usage.period === 'month' ? 12 : usage.period === 'day' ? days : 24;
-  const unit = isGas ? '㎥' : 'kWh';
+  const unit = isGas ? 'm³' : 'kWh';
   const unitName = isGas ? '세제곱미터' : '킬로와트시';
   const top = isGas ? (usage.period === 'month' ? 80 : 4) : (usage.period === 'month' ? 400 : 40);
   const key = buildings.findIndex(([id]) => id === state.building)*7 + Number(usage.contract)*5 + (Number(usage.year)-2026)*13 + Number(usage.month)*3 + Number(usage.day);
@@ -114,8 +116,9 @@ function energyChart() {
   const labels = values.map((_,i) => usage.period === 'month' ? `${i+1}월` : usage.period === 'day' ? `${i+1}일` : `${String(i).padStart(2,'0')}:00`);
   return `<div class="chart"><div class="chart-top"><span class="chart-unit">단위 · <abbr title="${unitName}">${unit}</abbr></span><output id="reading" aria-live="polite" aria-atomic="true">막대를 선택하면 사용량이 표시됩니다</output></div><div class="plot"><div class="scale" aria-hidden="true">${[1,.75,.5,.25,0].map(n => '<span>'+top*n+'</span>').join('')}</div><div class="bars">${values.map((v,i) => {
     const value = (v*top/100).toLocaleString('ko-KR',{maximumFractionDigits:1});
-    const description = `${labels[i]} · ${value}${isGas ? '' : ' '}${unit}`;
-    return `<button class="bar" type="button" data-reading="${description}" aria-label="${description}" aria-pressed="false"><i style="height:${v}%"></i></button>`;
+    const amount = `${value} ${unit}`;
+    const description = `${labels[i]} · ${amount}`;
+    return `<button class="bar" type="button" data-reading="${amount}" data-period-label="${labels[i]}" aria-label="${description}" aria-pressed="false"><i style="height:${v}%"></i></button>`;
   }).join('')}</div></div><div class="axis" aria-hidden="true">${labels.map((label,i) => `<span>${usage.period === 'month' && (i % 2 === 0 || i === 11) || usage.period === 'day' && i % 5 === 0 || usage.period === 'hour' && i % 4 === 0 ? label : ''}</span>`).join('')}</div></div>`;
 }
 function usagePage() {
@@ -130,8 +133,20 @@ function usagePage() {
   return heading(usageTitle,'usage') + section('<p>선택한 건물의 에너지 사용량을 확인할 수 있습니다.</p><hr>' + fieldRow('building','건물',propertySelect(state.building)) + (usage.energy==='electric' ? fieldRow('contract','계약',select('contract',[[1,'전기 계약 1'],[2,'전기 계약 2']],usage.contract)) : ''),'white') + `<div class="tabs" role="group" aria-label="에너지원">${buttons('energy',units)}</div>` + section(`<div class="period" role="group" aria-label="조회 주기">${buttons('period',periods)}</div>${dates}`,'white') + section(`<h2>${icon('usage')}${title}</h2>${energyChart()}<p class="hint">막대를 터치하거나 클릭하면 사용량이 표시됩니다. 키보드로는 탭으로 이동한 뒤 엔터 또는 스페이스바로 선택하세요.</p><p class="hint">그래프에는 예시 사용량이 표시됩니다.</p>`);
 }
 function settings() {
-  const names = ['대표 사용자',...state.users];
-  return heading('설정','settings') + section(`<div class="stack"><p>${buildingName(state.building)}</p><a href="#property">건물 변경</a><p>선택한 건물의 연락처와 자동 알림을 관리할 수 있습니다.</p>${action('건물 알림 설정','alerts')}</div>`,'white') + section(`<div class="stack"><h2>${icon('user')}사용자 정보</h2>${names.map((name,i) => action(escapeHtml(name),i ? 'member-'+(i-1) : 'profile','secondary')).join('')}${action('사용자 추가','add-user','secondary')}</div>`);
+  const users = state.users.map((name,i) => action(escapeHtml(name),'member-'+i,'secondary')).join('');
+  const alertLink = (hash,title,detail) => `<a class="secondary settings-link" href="#${hash}" aria-labelledby="${hash}-title" aria-describedby="${hash}-detail"><span id="${hash}-title">${title}</span><span class="settings-detail" id="${hash}-detail">${detail}</span></a>`;
+  return heading('설정','settings') + section(`<h2>${icon('bell')}알림 설정</h2>
+    <div class="stack">
+      ${alertLink('personal','개인 알림 설정','내가 받을 이메일·메신저 알림과 시간 관리')}
+      ${alertLink('alerts','건물 알림 설정','선택한 건물의 자동 알림과 연락처 관리')}
+      <div class="selected-building"><span>선택한 건물 <strong>${buildingName(state.building)}</strong></span><a href="#property">건물 변경</a></div>
+    </div>`,'white') + section(`<div class="stack">
+      <h2>${icon('user')}계정 및 사용자</h2>
+      ${action('내 계정 정보','profile','secondary')}
+      <h3 class="registered-title">등록 사용자</h3>
+      ${users || '<p class="hint">추가된 사용자가 없습니다</p>'}
+      ${action('사용자 추가','add-user','secondary')}
+    </div>`);
 }
 function profile() {
   return heading('설정','settings') + section(`<h2>${icon('user')}내 정보</h2><div class="stack"><h2 class="section-name">메신저 연동</h2><p>${state.linked?'예시 연동 완료':'연동 대기'}</p>${action('메신저 연동 관리','messenger','green')}<hr><h2 class="section-name">이메일</h2><p>${escapeHtml(state.email)}</p><a href="#email">이메일 변경</a><a href="#password">비밀번호 변경</a></div>`) + actions(action('개인 알림 설정','personal','secondary'));
@@ -249,7 +264,11 @@ function showReading(button) {
   if (selected === button) return;
   selected?.setAttribute('aria-pressed','false');
   button.setAttribute('aria-pressed','true');
-  document.querySelector('#reading').textContent=button.dataset.reading;
+  const period = document.createElement('span');
+  period.textContent = button.dataset.periodLabel + ' ·';
+  const amount = document.createElement('span');
+  amount.textContent = button.dataset.reading;
+  document.querySelector('#reading').replaceChildren(period, ' ', amount);
 }
 main.addEventListener('change',event=>{
   if(location.hash!=='#usage')return;
