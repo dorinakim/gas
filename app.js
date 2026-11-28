@@ -43,7 +43,9 @@ const check = (name, label, selected = false) => `<label class="check"><input na
 
 const buildings = [['river','한강 센트럴 7층'],['forest','서울숲 업무동 3층'],['garden','가온빌딩 2층']];
 const questions = ['가장 좋아하는 음식은 무엇인가요?','첫 반려동물의 이름은 무엇인가요?','가장 좋아하는 계절은 무엇인가요?'];
-const serviceLinks = [['check','가스 사용 상태 확인'],['off','원격 차단'],['on','원격 복귀'],['usage','에너지 사용량'],['settings','설정']];
+const checkTitle = '최근 1시간 가스 사용 여부';
+const usageTitle = '가스·전기 사용량 내역';
+const serviceLinks = [['check',checkTitle],['off','원격 차단'],['on','원격 복귀'],['usage',usageTitle],['settings','설정']];
 const links = [['home','홈'],['help','이용 방법'],['profile','내 정보'],['property','건물 선택'],['settings','설정'],['login','로그인']];
 const announcements = [
   ['2026.11.25','서비스 점검 안내','12월 2일 오전 1시부터 3시까지 서비스 점검이 진행됩니다.'],
@@ -96,22 +98,25 @@ function device(route) {
   if (state.gas[state.building] !== undefined) {
     status = `<p class="hint">예시 공급 상태 · ${state.gas[state.building] ? '공급 중' : '차단됨'}</p>`;
   }
-  return heading(name,route) + form(route,section(`<p>${name}을 진행할 건물을 선택해 주세요.</p>` + labeled('건물','building',propertySelect(state.building,'선택')) + status) + actions(`<p>선택한 건물에서 ${name}을 진행할까요?</p>${submit('예')}<p class="hint">예시 화면입니다. 실제 가스 공급에는 영향이 없습니다.</p>`));
+  const operation = route === 'check' ? name + ' 확인' : name;
+  return heading(name,route) + form(route,section(`<p>${operation}을 진행할 건물을 선택해 주세요.</p>` + labeled('건물','building',propertySelect(state.building,'선택')) + status) + actions(`<p>선택한 건물에서 ${operation}을 진행할까요?</p>${submit('예')}<p class="hint">예시 화면입니다. 실제 가스 공급에는 영향이 없습니다.</p>`));
 }
 function energyChart() {
   const isGas = usage.energy === 'gas';
   const days = new Date(Number(usage.year),Number(usage.month),0).getDate();
   const count = usage.period === 'month' ? 12 : usage.period === 'day' ? days : 24;
-  const unit = isGas ? '㎥' : '킬로와트시';
+  const unit = isGas ? '㎥' : 'kWh';
+  const unitName = isGas ? '세제곱미터' : '킬로와트시';
   const top = isGas ? (usage.period === 'month' ? 80 : 4) : (usage.period === 'month' ? 400 : 40);
   const key = buildings.findIndex(([id]) => id === state.building)*7 + Number(usage.contract)*5 + (Number(usage.year)-2026)*13 + Number(usage.month)*3 + Number(usage.day);
   const samples = [52,70,83,73,90,68,58,74,54,42,42,41,55,60,45,48,64,77,70,88,85,73,89,75,70,68,53,75,70,55,63];
   const values = Array.from({length:count},(_,i) => samples[(i+(key+1000)%samples.length)%samples.length]);
-  const labels = values.map((_,i) => usage.period === 'month' ? `${i+1}월` : usage.period === 'day' ? `${i+1}일` : `${i}시`);
-  return `<div class="chart"><div class="chart-top"><span>단위 · ${unit}</span><output id="reading" aria-live="polite">막대를 선택하세요</output></div><div class="plot"><div class="scale" aria-hidden="true">${[1,.75,.5,.25,0].map(n => '<span>'+top*n+'</span>').join('')}</div><div class="bars">${values.map((v,i) => {
-    const description = labels[i]+' · '+(v*top/100).toLocaleString('ko-KR',{maximumFractionDigits:1})+' '+unit;
-    return `<button class="bar" type="button" data-reading="${description}" aria-label="${description}"><i style="height:${v}%"></i></button>`;
-  }).join('')}</div></div><div class="axis" aria-hidden="true">${labels.map((label,i) => `<span>${count===12 || i%3===0 ? label.slice(0,-1) : ''}</span>`).join('')}</div></div>`;
+  const labels = values.map((_,i) => usage.period === 'month' ? `${i+1}월` : usage.period === 'day' ? `${i+1}일` : `${String(i).padStart(2,'0')}:00`);
+  return `<div class="chart"><div class="chart-top"><span class="chart-unit">단위 · <abbr title="${unitName}">${unit}</abbr></span><output id="reading" aria-live="polite" aria-atomic="true">막대를 선택하면 사용량이 표시됩니다</output></div><div class="plot"><div class="scale" aria-hidden="true">${[1,.75,.5,.25,0].map(n => '<span>'+top*n+'</span>').join('')}</div><div class="bars">${values.map((v,i) => {
+    const value = (v*top/100).toLocaleString('ko-KR',{maximumFractionDigits:1});
+    const description = `${labels[i]} · ${value}${isGas ? '' : ' '}${unit}`;
+    return `<button class="bar" type="button" data-reading="${description}" aria-label="${description}" aria-pressed="false"><i style="height:${v}%"></i></button>`;
+  }).join('')}</div></div><div class="axis" aria-hidden="true">${labels.map((label,i) => `<span>${usage.period === 'month' && (i % 2 === 0 || i === 11) || usage.period === 'day' && i % 5 === 0 || usage.period === 'hour' && i % 4 === 0 ? label : ''}</span>`).join('')}</div></div>`;
 }
 function usagePage() {
   const units = [['gas','가스'],['electric','전기']];
@@ -122,7 +127,7 @@ function usagePage() {
   const days = new Date(Number(usage.year),Number(usage.month),0).getDate();
   const dates = `<div class="inline period-fields">${select('year',[[2024,'2024년'],[2025,'2025년'],[2026,'2026년']],usage.year)}${usage.period==='month' ? '<span>1월~12월</span>' : select('month',range(12,'월'),usage.month)}${usage.period==='hour' ? select('day',range(days,'일'),usage.day) : ''}</div>`;
   const title = periods.find(([val])=>val===usage.period)[1]+' '+units.find(([val])=>val===usage.energy)[1]+' 사용량';
-  return heading('에너지 사용량','usage') + section('<p>선택한 건물의 에너지 사용량을 확인할 수 있습니다.</p><hr>' + fieldRow('building','건물',propertySelect(state.building)) + (usage.energy==='electric' ? fieldRow('contract','계약',select('contract',[[1,'전기 계약 1'],[2,'전기 계약 2']],usage.contract)) : ''),'white') + `<div class="tabs" role="group" aria-label="에너지원">${buttons('energy',units)}</div>` + section(`<div class="period" role="group" aria-label="조회 주기">${buttons('period',periods)}</div>${dates}`,'white') + section(`<h2>${icon('usage')}${title}</h2>${energyChart()}<p class="hint">막대에 마우스를 올리거나, 터치하거나, 키보드로 선택하면 사용량을 확인할 수 있습니다.</p><p class="hint">그래프에는 예시 사용량이 표시됩니다.</p>`);
+  return heading(usageTitle,'usage') + section('<p>선택한 건물의 에너지 사용량을 확인할 수 있습니다.</p><hr>' + fieldRow('building','건물',propertySelect(state.building)) + (usage.energy==='electric' ? fieldRow('contract','계약',select('contract',[[1,'전기 계약 1'],[2,'전기 계약 2']],usage.contract)) : ''),'white') + `<div class="tabs" role="group" aria-label="에너지원">${buttons('energy',units)}</div>` + section(`<div class="period" role="group" aria-label="조회 주기">${buttons('period',periods)}</div>${dates}`,'white') + section(`<h2>${icon('usage')}${title}</h2>${energyChart()}<p class="hint">막대를 터치하거나 클릭하면 사용량이 표시됩니다. 키보드로는 탭으로 이동한 뒤 엔터 또는 스페이스바로 선택하세요.</p><p class="hint">그래프에는 예시 사용량이 표시됩니다.</p>`);
 }
 function settings() {
   const names = ['대표 사용자',...state.users];
@@ -170,8 +175,9 @@ function account(route) {
   return heading('설정','settings')+section('<h2>'+(adding?'사용자 추가':'이메일 변경')+'</h2>','white')+form(route,section(accordion('확인 사항','<p>이 시연에서는 입력한 주소로 이메일을 발송하지 않습니다.</p>')+(adding?'':'<p>현재 이메일 · '+escapeHtml(state.email)+'</p>')+field('이메일','email','email',required)+field('이메일 확인','confirmEmail','email',required)+(adding?passwordFields():''))+actions(submit(adding?'다음':'등록하기')));
 }
 const help = () => heading('이용 방법','help') + section('<p>에너지 관리의 기능별 이용 방법을 확인하세요.</p>'+
-  accordion('가스 사용 상태 및 원격 설정','<p>홈에서 기능을 선택한 뒤 건물을 선택하고 예시 요청을 진행하세요.</p>')+
-  accordion('에너지 사용량 조회','<p>에너지 종류와 조회 기간을 선택한 뒤 그래프 막대를 눌러 사용량을 확인하세요.</p>')+
+  accordion(checkTitle,'<p>확인할 건물을 선택하고 요청을 제출하면 최근 1시간의 가스 사용 여부를 확인할 수 있습니다.</p>')+
+  accordion('원격 차단 및 복귀','<p>홈에서 기능과 건물을 선택한 뒤 예시 요청을 진행하세요.</p>')+
+  accordion(usageTitle,'<p>에너지 종류와 조회 기간을 선택한 뒤 그래프 막대를 눌러 사용량을 확인하세요.</p>')+
   accordion('건물 및 개인 알림 설정','<p>설정에서 건물 알림을, 내 정보에서 개인 알림을 관리할 수 있습니다.</p>'));
 function confirmPage() {
   if (!pending) return heading('확인','done')+section('<p>확인할 항목이 없습니다.</p>','white')+actions(action('홈으로 돌아가기','home','back'));
@@ -239,13 +245,11 @@ main.addEventListener('click',event=>{
   if (button.dataset.reading) showReading(button);
 });
 function showReading(button) {
+  const selected = main.querySelector('.bar[aria-pressed="true"]');
+  if (selected === button) return;
+  selected?.setAttribute('aria-pressed','false');
+  button.setAttribute('aria-pressed','true');
   document.querySelector('#reading').textContent=button.dataset.reading;
-}
-for (const eventType of ['mouseover','focusin']) {
-  main.addEventListener(eventType,event=>{
-    const button=event.target.closest('[data-reading]');
-    if(button)showReading(button);
-  });
 }
 main.addEventListener('change',event=>{
   if(location.hash!=='#usage')return;
