@@ -1,20 +1,187 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#104788">
-<title>에너지 관리</title>
-<link rel="stylesheet" href="./style.css?v=20261128-wordmark2">
-<script src="./app.js?v=20261128-settings" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOP · Seoul Gas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Outfit:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="figma.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="prototype.js"></script>
 </head>
 <body>
-<div class="app">
-  <header class="top"><a class="wordmark" href="#home"><span class="wordmark-initial">S</span>eoul Gas</a><button id="menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></header>
-  <button class="shade" id="shade" aria-label="메뉴 닫기" hidden></button>
-  <nav id="menu" aria-label="주 메뉴" hidden></nav>
-  <main id="main" tabindex="-1"></main>
-  <footer><a href="#home">홈으로 돌아가기</a><div><a href="#map">사이트맵</a> <a href="#help">이용 방법</a></div><div><a href="#privacy">개인정보 처리 안내</a> <a href="#terms">이용 약관</a></div><small>에너지 관리</small></footer>
+<main class="prototype" aria-label="TOP">
+<div data-node-id="674:10" data-name="Seoul Gas TOP" class="screen home-screen f1 f2 f3">
+  <div class="home-stage" style="height: 80px">
+  <div data-node-id="674:11" data-name="header" class="f4 f5 f6 f7 f8 f9"></div>
+  <div data-node-id="674:12" data-name="Rectangle" class="f4 f10 f11 f7 f12 f9"></div>
+  <div data-node-id="681:9" data-name="logo/Seoul Gas" class="f4 f13 f14 f15 f16 f17 f18">
+    <div data-node-id="681:10" data-name="mark" class="f2 f19 f20">
+      <img alt="" src="assets/mark.svg" class="f4 f21 f22 f23 f3">
+    </div>
+    <p data-node-id="681:14" class="f24 f25 f26 f27 f2 f19 f28 f29 f30 f31">Seoul Gas</p>
+  </div>
+  <div data-node-id="674:14" data-name="menu" class="f4 f32 f33 f18 f34">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f37 f38 f23 f39 f40">
+    </div>
+  </div>
+  </div>
+  <section class="home-panel" data-home-panel="notice" aria-label="공지사항">
+    <div id="notice-summary" class="home-stage" style="--start: 80px; height: 158px">
+  <div data-node-id="674:81" data-name="icon/bell" class="f4 f41 f42 f43 f44">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/figma/6554f.png" class="f4 f196 f46 f23 f47 f48">
+    </div>
+  </div>
+  <p data-node-id="674:82" class="f24 f4 f49 f50 f51 f52 f53 f54 f55 f31">서울가스 공지사항</p>
+  <div data-node-id="674:83" data-name="card/notice" class="f4 f5 f197 f57 f58 f59 f60"></div>
+  <p data-node-id="674:84" class="f24 f4 f61 f62 f63 f64 f65 f66 f67 f31">2022/04/01</p>
+  <p data-node-id="674:85" class="f24 f4 f49 f50 f68 f69 f70 f71 f72 f31">점검 안내</p>
+  <div data-node-id="674:86" data-name="more" class="f4 f88 f89 f57 f198 f60"></div>
+  <p data-node-id="674:87" class="f24 f4 f49 f50 f91 f199 f70 f93 f200 f31">더 보기</p>
+  <div data-node-id="674:88" data-name="icon/chevron-down" class="f4 f95 f201 f200 f97">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/figma/6554f.png" class="f4 f202 f203 f23 f204 f101">
+    </div>
+  </div>
+    </div>
+    <div id="notice-details" class="home-stage" style="--start: 80px; height: 288px" hidden>
+  <div data-node-id="674:15" data-name="icon/bell" class="f4 f41 f42 f43 f44">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f45 f46 f23 f47 f48">
+    </div>
+  </div>
+  <p data-node-id="674:16" class="f24 f4 f49 f50 f51 f52 f53 f54 f55 f31">서울가스 공지사항</p>
+  <div data-node-id="674:17" data-name="card/notice" class="f4 f5 f56 f57 f58 f59 f60"></div>
+  <p data-node-id="674:18" class="f24 f4 f61 f62 f63 f64 f65 f66 f67 f31">2022/04/01</p>
+  <p data-node-id="674:19" class="f24 f4 f49 f50 f68 f69 f70 f71 f72 f31">점검 안내</p>
+  <p data-node-id="674:20" class="f24 f4 f61 f62 f73 f64 f65 f74 f75 f31">아래 시간에는 이용하실 수 없습니다.</p>
+  <p data-node-id="674:21" class="f24 f4 f61 f62 f73 f64 f65 f74 f76 f31">・2023/04/05 22:00 〜 2023/04/06 09:00</p>
+  <div data-node-id="674:22" data-name="Rectangle" class="f4 f77 f11 f57 f78 f60"></div>
+  <p data-node-id="674:23" class="f24 f4 f61 f62 f63 f64 f65 f66 f79 f31">2022/03/01</p>
+  <p data-node-id="674:24" class="f24 f4 f49 f50 f68 f69 f70 f71 f80 f31">이용 규정 개정 안내</p>
+  <p data-node-id="674:25" class="f24 f4 f61 f62 f81 f64 f65 f74 f82 f31">
+    <span class="f73">이용약관 확인은 </span>
+    <span class="f83 f84 f85 f86 f73 f70 f87">여기</span>
+  </p>
+  <div data-node-id="674:26" data-name="close" class="f4 f88 f89 f57 f90 f60"></div>
+  <p data-node-id="674:27" class="f24 f4 f49 f50 f91 f92 f70 f93 f94 f31">닫기</p>
+  <div data-node-id="674:28" data-name="icon/chevron-up" class="f4 f95 f96 f94 f97">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f98 f99 f23 f100 f101">
+    </div>
+  </div>
+    </div>
+    <button class="action home-toggle" type="button" aria-label="공지사항 더 보기" aria-expanded="false" aria-controls="notice-details"></button>
+  </section>
+  <section class="home-panel" data-home-panel="results" aria-label="결과 알림">
+    <div id="results-summary" class="home-stage" style="--start: 238px; height: 139px">
+  <div data-node-id="674:89" data-name="icon/result" class="f4 f41 f102 f205 f104">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/figma/6554f.png" class="f4 f196 f105 f23 f206 f107">
+    </div>
+  </div>
+  <p data-node-id="674:90" class="f24 f4 f49 f50 f51 f52 f53 f54 f207 f31">결과 알림</p>
+  <div data-node-id="674:91" data-name="card/result" class="f4 f5 f197 f57 f58 f208 f60"></div>
+  <p data-node-id="674:92" class="f24 f4 f61 f62 f63 f64 f65 f66 f209 f31">04/01 10:45</p>
+  <p data-node-id="674:93" class="f24 f4 f49 f50 f68 f69 f70 f71 f210 f31">..스퀘어빌딩 7층</p>
+  <div data-node-id="674:94" data-name="more" class="f4 f88 f89 f57 f211 f60"></div>
+  <p data-node-id="674:95" class="f24 f4 f49 f50 f91 f199 f70 f93 f212 f31">더 보기</p>
+  <div data-node-id="674:96" data-name="icon/chevron-down" class="f4 f95 f201 f212 f97">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/figma/6554f.png" class="f4 f202 f203 f23 f213 f101">
+    </div>
+  </div>
+    </div>
+    <div id="results-details" class="home-stage" style="--start: 368px; height: 470px" hidden>
+  <div data-node-id="674:29" data-name="icon/result" class="f4 f41 f102 f103 f104">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f45 f105 f23 f106 f107">
+    </div>
+  </div>
+  <p data-node-id="674:30" class="f24 f4 f49 f50 f51 f52 f53 f54 f108 f31">결과 알림</p>
+  <div data-node-id="674:31" data-name="card/result" class="f4 f5 f109 f57 f58 f110 f60"></div>
+  <p data-node-id="674:32" class="f24 f4 f61 f62 f63 f64 f65 f66 f111 f31">04/01 10:45</p>
+  <p data-node-id="674:33" class="f24 f4 f49 f50 f68 f69 f70 f71 f112 f31">..스퀘어빌딩 7층</p>
+  <p data-node-id="674:34" class="f24 f4 f61 f62 f113 f64 f65 f74 f114 f115">kotaro_ke..님이 웹에서 잠금 상태를 확인했습니다. 결과는 60분 미사용입니다.</p>
+  <div data-node-id="674:35" data-name="Rectangle" class="f4 f77 f11 f57 f116 f60"></div>
+  <p data-node-id="674:36" class="f24 f4 f61 f62 f63 f64 f65 f66 f117 f31">04/01 10:45</p>
+  <p data-node-id="674:37" class="f24 f4 f49 f50 f68 f69 f70 f71 f118 f31">..스퀘어빌딩 7층</p>
+  <p data-node-id="674:38" class="f24 f4 f61 f62 f113 f64 f65 f74 f119 f115">kotaro_ke..님이 웹에서 잠금 상태를 확인했습니다. 결과는 60분 미사용입니다.</p>
+  <div data-node-id="674:39" data-name="Rectangle" class="f4 f77 f11 f57 f120 f60"></div>
+  <p data-node-id="674:40" class="f24 f4 f61 f62 f63 f64 f65 f66 f121 f31">04/01 10:45</p>
+  <p data-node-id="674:41" class="f24 f4 f49 f50 f68 f69 f70 f71 f122 f31">..스퀘어빌딩 7층</p>
+  <p data-node-id="674:42" class="f24 f4 f61 f62 f113 f64 f65 f74 f123 f115">kotaro_ke..님이 웹에서 잠금 상태를 확인했습니다. 결과는 60분 미사용입니다.</p>
+  <div data-node-id="674:43" data-name="close" class="f4 f88 f89 f57 f124 f60"></div>
+  <p data-node-id="674:44" class="f24 f4 f49 f50 f91 f92 f70 f93 f125 f31">닫기</p>
+  <div data-node-id="674:45" data-name="icon/chevron-up" class="f4 f95 f96 f125 f97">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f98 f99 f23 f126 f101">
+    </div>
+  </div>
+    </div>
+    <button class="action home-toggle" type="button" aria-label="결과 알림 더 보기" aria-expanded="false" aria-controls="results-details"></button>
+  </section>
+  <div class="home-stage" style="--start: 838px; height: 762px">
+  <div data-node-id="674:46" data-name="bg/service" class="f4 f127 f128 f7 f129 f9"></div>
+  <div data-node-id="674:47" data-name="icon/smile" class="f4 f130 f102 f131 f104">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f132 f105 f23 f133 f107">
+    </div>
+  </div>
+  <p data-node-id="674:48" class="f24 f4 f49 f50 f51 f52 f53 f54 f134 f31">서비스・기능</p>
+  <div data-node-id="674:49" data-name="tile/消し忘れ確認" class="f4 f5 f135 f57 f58 f136 f137"></div>
+  <div data-node-id="674:50" data-name="icon/消し忘れ確認" class="f4 f138 f139 f140 f141">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f142 f143 f23 f144 f145">
+    </div>
+  </div>
+  <p data-node-id="674:51" class="f146 f24 f4 f147 f26 f73 f148 f53 f74 f149 f150 f137">잘 잠그셨나요?</p>
+  <div data-node-id="674:52" data-name="tile/遠隔遮断" class="f4 f5 f135 f151 f58 f136 f137"></div>
+  <div data-node-id="674:53" data-name="icon/遠隔遮断" class="f4 f138 f152 f140 f141">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f142 f153 f23 f144 f145">
+    </div>
+  </div>
+  <p data-node-id="674:54" class="f146 f24 f4 f147 f26 f73 f154 f53 f74 f149 f150 f137">원격 차단</p>
+  <div data-node-id="674:55" data-name="tile/遠隔復帰" class="f4 f5 f135 f57 f58 f155 f137"></div>
+  <div data-node-id="674:56" data-name="icon/遠隔復帰" class="f4 f138 f139 f156 f141">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f142 f143 f23 f157 f145">
+    </div>
+  </div>
+  <p data-node-id="674:57" class="f146 f24 f4 f147 f26 f73 f148 f53 f74 f149 f158 f137">원격 복귀</p>
+  <div data-node-id="674:58" data-name="tile/エネルギー使用量" class="f4 f5 f135 f151 f58 f155 f137"></div>
+  <div data-node-id="674:59" data-name="icon/エネルギー使用量" class="f4 f138 f152 f156 f141">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f142 f153 f23 f157 f145">
+    </div>
+  </div>
+  <p data-node-id="674:60" class="f146 f24 f4 f147 f26 f73 f154 f53 f74 f149 f158 f137">에너지사용량</p>
+  <div data-node-id="674:61" data-name="tile/設定" class="f4 f5 f159 f57 f58 f160 f60"></div>
+  <p data-node-id="674:62" class="f24 f4 f147 f26 f73 f161 f53 f74 f162 f31">설정</p>
+  <div data-node-id="674:63" data-name="icon/gear" class="f4 f163 f164 f165">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="assets/sprite.png" class="f4 f166 f167 f23 f168 f107">
+    </div>
+  </div>
+  <p data-node-id="674:64" class="f24 f4 f49 f50 f51 f57 f53 f54 f169 f31">문의처</p>
+  <p data-node-id="674:65" class="f24 f4 f61 f62 f68 f57 f65 f71 f170 f31">서울가스 주식회사 스테이션24</p>
+  <p data-node-id="674:66" class="f24 f4 f61 f62 f171 f57 f53 f172 f173 f31">0120-117744</p>
+  <div data-node-id="674:67" data-name="Rectangle" class="f4 f88 f174 f57 f175 f176 f177"></div>
+  <p data-node-id="674:68" class="f146 f24 f4 f147 f26 f178 f179 f70 f180 f149 f181 f177">접수 시간</p>
+  <p data-node-id="674:69" class="f24 f4 f61 f62 f73 f182 f65 f74 f183 f31">9:00-17:00 (일요일・공휴일 제외)</p>
+  <div data-node-id="674:70" data-name="footer" class="f4 f184 f185 f7 f186 f9"></div>
+  <p data-node-id="674:71" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f189 f9">TOP 페이지로 돌아가기</p>
+  <p data-node-id="674:72" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f190 f9">사이트맵｜이용 방법</p>
+  <p data-node-id="674:73" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f191 f9">사이트 이용 안내｜개인정보 처리방침</p>
+  <p data-node-id="674:74" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f192 f9">이용약관</p>
+  <p data-node-id="674:75" class="f146 f24 f4 f61 f62 f91 f187 f193 f93 f149 f188 f194 f9">Copyright© SEOUL GAS Co., Ltd. All Rights Reserved.</p>
+  </div>
 </div>
+</main>
 </body>
 </html>

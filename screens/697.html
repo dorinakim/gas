@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>에너지사용량 · 월별 가스 · Seoul Gas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Outfit:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="../figma.css">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../prototype.js"></script>
+  <script defer src="../usage-chart.js"></script>
+</head>
+<body>
+<main class="prototype" aria-label="에너지사용량 · 월별 가스">
+<div data-node-id="674:697" data-name="東京ガス_量産_05_エネルギー使用量_01" style="height:1369px" class="screen f5 f2 f3">
+  <div data-node-id="674:698" data-name="header" class="f4 f5 f270 f7 f8 f9"></div>
+  <div data-node-id="674:699" data-name="Rectangle" class="f4 f286 f11 f7 f287 f9"></div>
+  <div data-node-id="681:9" data-name="logo/Seoul Gas" class="f4 f13 f14 f15 f16 f17 f18">
+    <div data-node-id="681:10" data-name="mark" class="f2 f19 f20">
+      <img alt="" src="../assets/mark.svg" class="f4 f21 f22 f23 f3">
+    </div>
+    <p data-node-id="681:14" class="f24 f25 f26 f27 f2 f19 f28 f29 f30 f31">Seoul Gas</p>
+  </div>
+  <div data-node-id="674:701" data-name="menu" class="f4 f32 f33 f18 f34">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="../assets/figma/80889.png" class="f4 f805 f38 f23 f39 f40">
+    </div>
+  </div>
+  <div data-node-id="674:702" data-name="title-bar" class="f4 f88 f289 f7 f290 f9"></div>
+  <div data-node-id="674:703" data-name="icon/energy" class="f4 f41 f291 f292 f34">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="../assets/figma/80889.png" class="f4 f806 f293 f23 f294 f40">
+    </div>
+  </div>
+  <p data-node-id="674:704" class="f24 f4 f147 f26 f295 f52 f70 f296 f297 f31">에너지사용량</p>
+  <p data-node-id="674:705" class="f24 f4 f61 f62 f365 f113 f57 f65 f71 f298 f545">가정의 에너지사용량을 확인하실 수 있습니다.</p>
+  <div data-node-id="674:706" data-name="Rectangle" class="f4 f10 f11 f57 f807 f60"></div>
+  <p data-node-id="674:707" class="f24 f4 f61 f62 f68 f57 f65 f71 f585 f31">건물</p>
+  <div data-node-id="674:708" data-name="select" class="f4 f5 f246 f247 f248 f249 f250 f251 f80 f253"></div>
+  <p data-node-id="674:709" class="f24 f4 f61 f62 f68 f254 f65 f71 f585 f31">...마포구 월드컵북로 396</p>
+  <div data-node-id="674:710" data-name="icon/chevron-down" class="f4 f174 f303 f779 f305">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="../assets/figma/80889.png" class="f4 f808 f307 f23 f780 f309">
+    </div>
+  </div>
+  <div data-node-id="674:711" data-name="tab/ガス-active" class="f4 f322 f809 f57 f314 f315 f738 f317"></div>
+  <p data-node-id="674:712" class="f146 f24 f4 f147 f26 f51 f318 f54 f149 f188 f810 f317">가스</p>
+  <div data-node-id="674:713" data-name="tab/電気" class="f4 f269 f809 f323 f314 f315 f738 f317"></div>
+  <p data-node-id="674:714" class="f146 f24 f4 f147 f26 f51 f324 f319 f54 f149 f810 f317">전기</p>
+  <div data-node-id="674:715" data-name="Rectangle" class="f4 f325 f326 f7 f811 f9"></div>
+  <div data-node-id="674:716" data-name="seg/月別-active" class="f4 f322 f313 f57 f251 f327 f329"></div>
+  <p data-node-id="674:717" class="f146 f24 f4 f147 f26 f68 f330 f71 f149 f188 f218 f329">월별</p>
+  <div data-node-id="674:718" data-name="seg/日別" class="f4 f127 f313 f331 f251 f327 f329"></div>
+  <p data-node-id="674:719" class="f146 f24 f4 f49 f50 f68 f187 f319 f71 f149 f218 f329">일별</p>
+  <div data-node-id="674:720" data-name="seg/時間別" class="f4 f127 f313 f332 f251 f327 f329"></div>
+  <p data-node-id="674:721" class="f146 f24 f4 f49 f50 f68 f333 f319 f71 f149 f218 f329">시간별</p>
+  <p data-node-id="674:722" class="f24 f4 f61 f62 f68 f812 f65 f71 f813 f31">대상 연도</p>
+  <div data-node-id="674:723" class="f24 f4 f61 f62 f68 f814 f445 f71 f813 f31">
+    <select class="usage-year" aria-label="대상 연도">
+      <option value="2022">2022년</option>
+      <option value="2023" selected>2023년</option>
+      <option value="2024">2024년</option>
+      <option value="2025">2025년</option>
+      <option value="2026">2026년</option>
+    </select>
+  </div>
+  <div data-node-id="674:724" data-name="bg/graph" class="f4 f1 f815 f7 f816 f9"></div>
+  <div data-node-id="674:725" data-name="icon/flame" class="f4 f42 f817 f818">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="../assets/figma/80889.png" class="f4 f819 f46 f23 f820 f48">
+    </div>
+  </div>
+  <p data-node-id="674:726" class="f24 f4 f49 f50 f51 f52 f53 f54 f724 f31">월별 가스 사용량 그래프</p>
+  <div data-node-id="674:727" data-name="chart/monthly-gas" class="f4 f359 f57 f744 f60">
+    <div class="f4 f22 f35 f36">
+      <img alt="" src="../assets/figma/80889.png" class="f4 f821 f362 f23 f822 f364">
+    </div>
+  </div>
+  <p data-node-id="674:728" class="f24 f4 f61 f62 f365 f113 f57 f65 f66 f823 f545">※표시되는 값은 매월 1일~말일 사용량의 합계로, '가스 사용량 안내', 'mySEOULGAS'의 값과는 다릅니다.</p>
+  <p data-node-id="674:729" class="f24 f4 f61 f62 f365 f113 f57 f65 f66 f824 f545">※마우스 커서를 그래프에 올리면 사용량을 확인할 수 있습니다. (스마트폰에서는 그래프를 손가락으로 터치해 주세요)</p>
+  <p data-node-id="674:730" class="f24 f4 f61 f62 f365 f113 f57 f65 f66 f825 f545">※취득한 날짜분의 사용량 데이터를 합산한 값입니다.</p>
+  <p data-node-id="674:731" class="f24 f4 f61 f62 f365 f113 f57 f65 f66 f826 f545">※회원가입 다음 날부터 데이터 취득을 시작하므로, 회원가입 직후에는 가스 사용량이 표시되지 않습니다.</p>
+  <div data-node-id="674:732" data-name="footer" class="f4 f184 f56 f7 f827 f9"></div>
+  <p data-node-id="674:733" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f828 f9">TOP 페이지로 돌아가기</p>
+  <p data-node-id="674:734" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f829 f9">사이트맵｜이용 방법</p>
+  <p data-node-id="674:735" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f830 f9">사이트 이용 안내｜개인정보 처리방침</p>
+  <p data-node-id="674:736" class="f146 f24 f4 f49 f50 f91 f187 f93 f149 f188 f831 f9">이용약관</p>
+  <p data-node-id="674:737" class="f146 f24 f4 f61 f62 f91 f187 f193 f93 f149 f188 f832 f9">Copyright© SEOUL GAS Co., Ltd. All Rights Reserved.</p>
+</div>
+</main>
+</body>
+</html>
