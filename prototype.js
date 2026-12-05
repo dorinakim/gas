@@ -197,7 +197,7 @@ for (const node of nodes.filter(node => node.dataset.name?.startsWith("select") 
     const displayedYear = node.nextElementSibling;
     const updateLabel = () => { displayedYear.textContent = select.value; };
     select.addEventListener("change", updateLabel);
-    select.value = "2023";
+    select.value = "2026";
   } else {
     select.add(new Option(label, ""));
     for (const option of options.filter(option => option !== label)) select.add(new Option(option));
