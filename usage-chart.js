@@ -154,7 +154,9 @@ for (const chart of document.querySelectorAll('[data-name^="chart/"]')) {
   }
 
   const requestedYear = new URLSearchParams(location.search).get("year");
-  year.value = Object.hasOwn(yearOffsets, requestedYear) ? requestedYear : "2023";
+  year.value = requestedYear === "2023" || Object.hasOwn(yearOffsets, requestedYear)
+    ? requestedYear
+    : "2026";
   const renderYear = () => {
     const offset = yearOffsets[year.value];
     const bars = config.period === "월"
